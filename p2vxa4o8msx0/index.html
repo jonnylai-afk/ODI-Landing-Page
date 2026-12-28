@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Private page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:,">
+<style>html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#143D2A;color:#F3EFE2;font:17px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;text-align:center}p{max-width:32ch;padding:24px;margin:0}</style>
+</head><body><p id="m" role="status">Opening</p><noscript><p>This page needs JavaScript.</p></noscript>
+<script>if(window.location.protocol==='http:'&&window.location.hostname!=='localhost')window.location.replace('https:'+window.location.href.slice(5));else{const nrKey=(()=>{const s=location.hash.slice(1).match(/^[A-Za-z0-9]{43}/);if(!s)return Promise.reject(Error('locked'));if(!(window.crypto&&crypto.subtle))return Promise.reject(Error('old'));return crypto.subtle.importKey('raw',Uint8Array.from(atob(s[0]+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])})();nrKey.catch(()=>{});
+async function nrOpen(f,signal){const k=await nrKey,r=await fetch(f,{signal});if(!r.ok)throw Error('HTTP '+r.status);const b=new Uint8Array(await r.arrayBuffer());try{return await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12),additionalData:new TextEncoder().encode(f)},k,b.subarray(12))}catch(e){throw Error('locked')}}
+const say=t=>{document.getElementById('m').textContent=t};
+nrOpen('c00c2e65d2c1ac86.bin').then(b=>{const t=new TextDecoder().decode(b);document.open();document.write(t);document.close()}).catch(e=>say(e.message==='locked'?'This page is private. Please open it with the full link you were sent.':e.message==='old'?'This browser is too old for this page. Try the latest Safari or Chrome.':'The page could not load. Check your connection and refresh.'));
+addEventListener('hashchange',()=>window.location.reload())}</script></body></html>
